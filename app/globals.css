@@ -200,6 +200,6 @@ html[data-past-hero] header[data-cover] {
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(24px) saturate(1.5);
 }
-/* The dealer name ("Automotora") is the centered nav title and stays in the sticky nav. On
+/* The site name ("Tu Proximo Auto") is the left-aligned nav title and stays in the sticky nav. On
    the home page it is white over the hero and switches to the theme text colour after it. */
 html[data-past-hero] header[data-cover] [data-logo-text] { color: var(--fg); }

@@ -10,32 +10,35 @@ export default function SiteHeader({ transparent = false }: { transparent?: bool
         aria-label="Principal"
         className="relative mx-auto flex max-w-[1440px] items-center justify-between px-3 pb-[19px] pt-[calc(19px+env(safe-area-inset-top))] sm:py-8 lg:px-6"
       >
-        <MobileMenu />
-        <div className="hidden items-center gap-6 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="relative after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 after:ease-out hover:after:scale-x-100 motion-reduce:after:transition-none text-xs font-medium uppercase tracking-widest text-muted transition-colors duration-150 hover:text-fg"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-        <Link
-          href="/"
-          aria-label="Automotora, inicio"
-          data-logo
-          className="absolute inset-x-0 mx-auto w-fit"
-        >
-          {/* Dealer name as the nav title on every page. White over the home hero (globals.css). */}
-          <span
-            data-logo-text
-            className={`block text-2xl font-bold uppercase tracking-[0.2em] sm:text-3xl ${transparent ? "text-white" : "text-fg"}`}
+        {/* Left group: menu (mobile), left-aligned site title, then the desktop links. */}
+        <div className="flex min-w-0 items-center gap-3 lg:gap-10">
+          <MobileMenu />
+          <Link
+            href="/"
+            aria-label="Tu Proximo Auto, inicio"
+            data-logo
+            className="min-w-0"
           >
-            Automotora
-          </span>
-        </Link>
+            {/* Site name as the nav title on every page. White over the home hero (globals.css). */}
+            <span
+              data-logo-text
+              className={`block truncate text-xl font-bold tracking-tight sm:text-2xl ${transparent ? "text-white" : "text-fg"}`}
+            >
+              Tu Proximo Auto
+            </span>
+          </Link>
+          <div className="hidden items-center gap-6 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="relative after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 after:ease-out hover:after:scale-x-100 motion-reduce:after:transition-none text-xs font-medium uppercase tracking-widest text-muted transition-colors duration-150 hover:text-fg"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
         <div className="hidden items-center gap-6 lg:flex">
           {NAV_RIGHT_LINKS.map((link) => (
             <Link
