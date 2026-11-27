@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import JsonLd, { breadcrumbs } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/seo";
 import AboutSection from "./components/AboutSection";
@@ -12,6 +11,7 @@ import Footer from "./components/Footer";
 import SeoIntro from "./components/SeoIntro";
 import SiteHeader from "./components/SiteHeader";
 import HeroScrollState from "./components/cover/HeroScrollState";
+import HeroSlideButton from "./components/cover/HeroSlideButton";
 import { getSiteSettings } from "./data/site-store";
 import { getVehicles } from "./data/vehicle-store";
 import InventoryBrowser from "./autos/InventoryBrowser";
@@ -62,15 +62,7 @@ export default async function HomePage() {
             Autos usados seleccionados y verificados en Tigre y Buenos Aires.
           </p>
           <div className="mt-8 flex w-full max-w-xl flex-col items-start self-center lg:self-start">
-            <a
-              href="#inventario"
-              className="relative flex h-[3.875rem] w-full items-center justify-center rounded-full bg-white px-14 text-base font-semibold text-black lg:w-[30%] lg:min-w-[10.8rem] lg:pl-4 lg:pr-14 shadow-[0_10px_30px_-6px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98]"
-            >
-              Explorar
-              <span className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black text-white">
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
-              </span>
-            </a>
+            <HeroSlideButton />
           </div>
           </div>
         </div>
