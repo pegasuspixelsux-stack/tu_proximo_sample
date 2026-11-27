@@ -78,7 +78,7 @@ export default async function HomePage() {
       <div data-site-home className="light-surface">
       <main
         id="inventario"
-        className="mx-auto w-full max-w-[1440px] scroll-mt-20 bg-bg px-3 pb-6 pt-4 text-fg md:pb-12 lg:px-6"
+        className="mx-auto w-full max-w-[1440px] scroll-mt-20 bg-bg px-3 pb-6 pt-1 text-fg md:pb-12 md:pt-4 lg:px-6"
       >
         <InventoryBrowser vehicles={vehicles} />
       </main>

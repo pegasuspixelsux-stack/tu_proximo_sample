@@ -9,7 +9,7 @@ const CATEGORIES = [
   { label: "Camiones", bodyType: "Camión" },
 ];
 
-/** Horizontal row of category pills; the selected one is filled. "" means all. */
+/** Horizontal row of text-only category tabs; the selected one is bold. "" means all. */
 export default function CategoryScroller({
   value,
   onChange,
@@ -22,7 +22,7 @@ export default function CategoryScroller({
       role="group"
       aria-label="Categorías de vehículos"
       data-testid="category-scroller"
-      className="flex snap-x gap-2 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="flex snap-x gap-5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {CATEGORIES.map(({ label, bodyType }) => {
         const selected = value === bodyType;
@@ -32,10 +32,10 @@ export default function CategoryScroller({
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(bodyType)}
-            className={`shrink-0 snap-start whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] ${
+            className={`shrink-0 snap-start whitespace-nowrap py-2 text-xs transition-[color,transform] duration-150 active:scale-[0.97] ${
               selected
-                ? "border-transparent bg-inverse text-on-inverse"
-                : "border-line text-muted hover:border-fg/40 hover:text-fg"
+                ? "font-semibold text-fg"
+                : "font-medium text-muted hover:text-fg"
             }`}
           >
             {label}

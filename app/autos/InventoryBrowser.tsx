@@ -132,13 +132,10 @@ export default function InventoryBrowser({
 
   return (
     <>
-      <header className="pt-[10px] lg:pt-5">
+      <header>
         <h1 className="sr-only">
           Autos usados en venta
         </h1>
-        <p className="mt-1 max-w-2xl text-center text-muted sm:text-left">
-          Explorá nuestro inventario de autos usados.
-        </p>
       </header>
 
       {/* Search lives in the top nav; this is just the scroll anchor. */}
@@ -238,12 +235,13 @@ export default function InventoryBrowser({
             )}
           </div>
         ) : (
-          // Same cards and grid as the home page catalog.
-          <ul className={`mt-3 grid sm:mx-0 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 grid-cols-1 gap-3`}>
+          // Mobile: edge-to-edge 2-column grid (cancels the page's px-3).
+          <ul className="-mx-3 mt-3 grid grid-cols-2 gap-[2px] sm:mx-0 sm:gap-6 lg:grid-cols-4">
             {items.map((v) => (
               <li key={v.id} className="flex">
                 <VehicleCard
                   vehicle={v}
+                  compact="mobile"
                   animateIn={false}
                 />
               </li>
