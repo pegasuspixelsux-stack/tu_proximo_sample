@@ -3,14 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { scrollToInventory } from "./scrollToInventory";
 
 const KNOB = 44; // h-11 w-11
 const INSET = 8; // left-2 / right-2
 const THRESHOLD = 0.7; // fraction of the track that counts as "slid"
-
-function scrollToInventory() {
-  document.getElementById("inventario")?.scrollIntoView({ behavior: "smooth" });
-}
 
 /**
  * Hero "slide to explore" control: drag the knob to the end of the pill to scroll

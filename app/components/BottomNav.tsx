@@ -14,6 +14,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { scrollToInventory } from "./cover/scrollToInventory";
 
 // One entry per section of the page, in page order.
 const ITEMS = [
@@ -72,7 +73,7 @@ export default function BottomNav() {
     if (!target) return;
     e.preventDefault();
     window.history.replaceState(null, "", `${pathname}${hash}`);
-    if (hash === "#inventario") target.scrollIntoView({ behavior: "smooth" });
+    if (hash === "#inventario") scrollToInventory();
     else window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
 
