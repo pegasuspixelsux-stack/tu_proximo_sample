@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  // Car favicon. WebP isn't an app/icon.* file type, so it's served from public/;
+  // app/favicon.ico and app/apple-icon.png hold the same car as fallbacks.
+  icons: { icon: [{ url: "/favicon.webp", type: "image/webp", sizes: "512x512" }] },
   // When added to the home screen on iPhone: real full screen, status bar over the page.
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: SITE_NAME },
 };
